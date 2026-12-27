@@ -16,7 +16,7 @@ module.exports = async function handler(req, res) {
   if (!key) return fail(500, 'TWELVE_DATA_API_KEY belum diisi di hosting');
 
   const url = 'https://api.twelvedata.com/time_series?' + new URLSearchParams({
-    symbol, interval, outputsize: '300', timezone: 'UTC', apikey: key
+    symbol, interval, outputsize: '1500', timezone: 'UTC', apikey: key
   });
   try {
     const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
